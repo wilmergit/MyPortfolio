@@ -1,5 +1,7 @@
 .intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 0; }
-.intro h1 { font: 600 clamp(24px, 2.5vw, 32px)/1.1 var(--display); margin: 0; min-width: 0; overflow-wrap: break-word; }
-.intro-location { font: 12px/1.5 var(--mono); margin: 6px 0 0; }
+.intro-identity { min-width: 0; }
+.intro h1 { font: 700 clamp(28px, 3vw, 36px)/1.05 var(--display); color: var(--red); letter-spacing: -.02em; margin: 0; min-width: 0; overflow-wrap: break-word; }
+.intro-role { font: 600 18px/1.2 var(--display); color: var(--ink); margin: 4px 0 0; }
+.intro-location { font: 12px/1.5 var(--mono); margin: 4px 0 0; }
 .intro-motto { font-size: 14px; line-height: 1.5; margin: 0; max-width: 34ch; text-align: right; }
-@media (max-width: 600px) { .intro { display: block; padding: 20px 0; } .intro-motto { text-align: left; margin-top: 10px; } }
+@media (max-width: 600px) { .intro { display: block; padding: 20px 0; } .intro-motto { text-align: left; margin-top: 8px; } }

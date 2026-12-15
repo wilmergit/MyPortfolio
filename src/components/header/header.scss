@@ -1,14 +1,18 @@
 .hdr { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; border-bottom: 1px solid var(--line); gap: 24px;
-  .wordmark { font: 700 36px/1 var(--display); color: var(--red); letter-spacing: -.025em; text-decoration: none; }
-  .wordmark span { font-size: 12px; vertical-align: top; letter-spacing: 0; margin-left: 5px; }
+  .wordmark { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; flex-shrink: 0; }
+  .wordmark-mark { display: block; width: 64px; height: 32px; }
+  .wordmark-slash { fill: var(--red); transition: fill 160ms var(--ease-out); animation: slash-reveal 400ms var(--ease-out) both; }
+  .wordmark:hover .wordmark-slash, .wordmark:focus-visible .wordmark-slash { fill: var(--red-hover); }
   nav { display: flex; gap: 28px; font-size: 14px; }
-  nav a { text-decoration: none; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover, nav a:focus-visible { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; }
+  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 }
 .header-note { font: 12px var(--body); letter-spacing: 0; }
-@media (max-width: 600px) { .header-note { display: none; } .hdr { padding: 18px 0; } }
 @media (max-width: 600px) {
-  .hdr { gap: 12px; }
-  .hdr .wordmark { font-size: 28px; white-space: nowrap; }
-  .hdr nav { font-size: 12px; gap: 14px; }
+  .header-note { display: none; }
+  .hdr { padding: 16px 0; gap: 12px; }
+  .hdr .wordmark-mark { width: 52px; height: 26px; }
+  .hdr nav { font-size: 12px; gap: 16px; }
   .hdr nav a { white-space: nowrap; }
 }
