@@ -138,7 +138,7 @@
   color: var(--muted-on-dark);
 }
 .experience-title {
-  font: 600 clamp(30px, 2.8vw, 40px)/1.05 var(--display);
+  font: 700 clamp(30px, 2.8vw, 40px)/1.05 var(--display);
   letter-spacing: -.02em;
   margin: 8px 0 0;
   color: var(--white);
@@ -162,11 +162,11 @@
   margin-top: auto;
 }
 .tech-tags span {
-  padding: 4px 8px;
+  padding: 4px 12px;
   border: 1px solid var(--border-on-dark);
-  border-radius: 4px;
+  border-radius: 999px;
   font: 12px/1.4 var(--body);
-  color: var(--paper);
+  color: var(--white);
 }
 
 @media (max-width: 640px) {

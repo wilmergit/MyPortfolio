@@ -16,7 +16,10 @@ export default function Header({ isHome = false }: { isHome?: boolean }) {
       <a className="wordmark" href="#/" aria-label="Wilmer Zeas, inicio" translate="no">
         <Wordmark />
       </a>
-      <span className="header-note">Portfolio / Desarrollo web</span>
+      <span className="header-pill">
+        <span className="header-led" aria-hidden="true" />
+        <span className="header-note">Portfolio / Desarrollo web</span>
+      </span>
       <nav aria-label="Navegación principal">
         <a href="#/" aria-current={isHome ? 'page' : undefined}>Proyectos</a>
         <a href="https://www.linkedin.com/in/wilmer-zeas-rodriguez-084434252/">Hablemos</a>

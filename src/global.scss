@@ -1,7 +1,7 @@
 /* Hallmark · built: the project · redesign: polish · theme: original by user request · genre: editorial · hero: custom compact introduction above the kept mosaic · nav: name and project/contact links · footer: credits and GitHub · posture: Committed · surface: absolute · copy: preserved facts · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: redundant labels and mixed metadata; use plain headings and body-face labels while preserving the one-screen desktop layout */
 /* Hallmark · waive 7b · the real Heaven screenshot has a black background · Heaven uses the same absolute black in its image stage so the crop has no visible rectangle */
-:root { color-scheme: light; --body: 'Inter', Arial, sans-serif; font-family: var(--body); color: #282a2e; background: #f5f4f0; font-synthesis: none; --paper: #f5f4f0; --ink: #282a2e; --ink-hover: #3b3e44; --red: #fa081b; --red-hover: #c40514; --focus: #b40012; --line: #d1d0ca; --mono: 'IBM Plex Mono', monospace; --display: 'Archivo Narrow', 'Arial Narrow', sans-serif; --surface-project: #e7e5e1; --surface-about: #eeede9; --image-backdrop: #000; --on-red: #130103; --white: #fffdfb; --muted-on-dark: #c4c4c3; --subtle-on-dark: #a4a6ac; --role-on-dark: #eea8a8; --border-on-dark: #626366; --divider-on-dark: #3f4248; --tap-highlight: rgba(250, 8, 27, 0.14); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-rail: cubic-bezier(0.22, 1, 0.36, 1); }
+:root { color-scheme: light; --body: 'Inter', Arial, sans-serif; font-family: var(--body); color: #0e1014; background: #f3f4f7; font-synthesis: none; --paper: #f3f4f7; --ink: #0e1014; --ink-hover: #1e222b; --red: #d71921; --red-hover: #b31219; --red-ink: #a50e15; --focus: #b31219; --line: #dfe2ea; --mono: 'IBM Plex Mono', monospace; --display: 'Archivo Narrow', 'Arial Narrow', sans-serif; --surface-project: #fcfcfd; --surface-project-mid: #eaecf1; --surface-project-back: #dfe3eb; --surface-about: #fcfcfd; --surface-comm: #171a21; --border-comm: #2a2e38; --image-backdrop: #000; --on-red: #0e1014; --white: #fcfcfd; --muted-light: #4b515e; --muted-on-dark: #c4c8d4; --subtle-on-dark: #9ca3b4; --role-on-dark: #ff8589; --border-on-dark: #2d323e; --divider-on-dark: #232730; --tap-highlight: rgba(215, 25, 33, 0.14); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-rail: cubic-bezier(0.22, 1, 0.36, 1); }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; min-width: 320px; -webkit-tap-highlight-color: var(--tap-highlight); }
@@ -45,12 +45,12 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .project-meta dd { font-size: 14px; margin: 0; }
 .project-meta a:hover { color: var(--red); }
 .detail-image { margin: 32px 0 48px; }
-.detail-image img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.detail-image img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
 .detail-image figcaption { margin-top: 12px; font: 12px var(--body); }
 .detail-copy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
-.detail-copy h2 { font: 600 30px var(--display); }
+.detail-copy h2 { font: 700 30px var(--display); }
 .detail-copy p { font-size: 14px; }
-.repository-link { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--ink); color: var(--white); padding: 28px; border-radius: 12px; margin-top: 36px; font-size: 20px; text-decoration: none; transition: background-color 160ms var(--ease-out); }
+.repository-link { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--ink); color: var(--white); padding: 28px; border-radius: 20px; margin-top: 36px; font-size: 20px; text-decoration: none; transition: background-color 160ms var(--ease-out); }
 .repository-link:hover, .repository-link:focus-visible { background: var(--red-hover); color: var(--white); }
 .repository-link svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform 160ms var(--ease-out); }
 .repository-link:hover svg, .repository-link:focus-visible svg { transform: translate(2px, -2px); }
@@ -63,8 +63,12 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 
 /* Editorial one-shot entrance choreography */
 @keyframes tile-reveal {
-  from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 10% 0 round 14px); }
-  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0 round 14px); }
+  from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 10% 0 round 20px); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0 round 20px); }
+}
+@keyframes led-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.32; }
 }
 @keyframes slash-reveal {
   from { clip-path: inset(0 0 100% 0); }

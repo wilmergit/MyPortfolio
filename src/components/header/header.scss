@@ -3,16 +3,19 @@
   .wordmark-mark { display: block; width: 64px; height: 32px; }
   .wordmark-slash { fill: var(--red); transition: fill 160ms var(--ease-out); animation: slash-reveal 400ms var(--ease-out) both; }
   .wordmark:hover .wordmark-slash, .wordmark:focus-visible .wordmark-slash { fill: var(--red-hover); }
-  nav { display: flex; gap: 28px; font-size: 14px; }
-  nav a { text-decoration: none; font-weight: 500; }
-  nav a:hover, nav a:focus-visible { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; }
-  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  nav { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 500; white-space: nowrap; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+  nav a:hover, nav a:focus-visible { background: var(--white); color: var(--red); }
+  nav a[aria-current='page'] { background: var(--ink); color: var(--white); }
+  nav a[aria-current='page']:hover, nav a[aria-current='page']:focus-visible { background: var(--red); color: var(--white); }
 }
-.header-note { font: 12px var(--body); letter-spacing: 0; }
-@media (max-width: 600px) {
-  .header-note { display: none; }
+.header-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); }
+.header-led { width: 8px; height: 8px; border-radius: 999px; background: var(--red); flex-shrink: 0; animation: led-breathe 2.4s ease-in-out infinite; }
+.header-note { font: 500 12px/1.4 var(--body); letter-spacing: 0; color: var(--ink); }
+@media (max-width: 640px) {
+  .header-pill { display: none; }
   .hdr { padding: 16px 0; gap: 12px; }
   .hdr .wordmark-mark { width: 52px; height: 26px; }
-  .hdr nav { font-size: 12px; gap: 16px; }
-  .hdr nav a { white-space: nowrap; }
+  .hdr nav { font-size: 12px; gap: 4px; }
+  .hdr nav a { padding: 8px 12px; }
 }
