@@ -49,9 +49,17 @@ export default function Header({
 
   return (
     <header className="hdr">
-      <a className="wordmark" href="#/" aria-label={t.wordmarkAria} translate="no">
+      <a className="wordmark" href="#/" aria-label={t.wordmarkAria}>
         <Wordmark />
-        <span className="wordmark-name">Wilmer Zeas</span>
+        <span className="wordmark-text">
+          {isHome ? (
+            <h1 className="wordmark-name" translate="no">Wilmer Zeas</h1>
+          ) : (
+            <span className="wordmark-name" translate="no">Wilmer Zeas</span>
+          )}
+          <span className="wordmark-sep" aria-hidden="true">/</span>
+          <span className="wordmark-role">{t.introRole}</span>
+        </span>
       </a>
       <nav aria-label={t.navAria}>
         <a

@@ -105,10 +105,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 @media (min-width: 1000px) {
   .home-shell .hdr { padding-block: 8px; }
   .home-shell .intro { padding-block: 8px; }
-  .home-shell .intro-identity { display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px; }
-  .home-shell .intro h1 { font-size: 26px; }
   .home-shell .intro-location { margin: 0; }
-  .home-shell .intro-motto { font-size: 13px; max-width: 34ch; }
   .home-shell .footer { padding-block: 8px; }
   .home-shell main { padding-bottom: 12px; }
 }

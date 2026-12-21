@@ -1,6 +1,4 @@
-.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 0; }
-.intro-identity { min-width: 0; }
-.intro h1 { font: 700 clamp(26px, 2.8vw, 32px)/1.08 var(--display); color: var(--red); letter-spacing: -.02em; margin: 0; min-width: 0; overflow-wrap: break-word; }
-.intro-location { font: 12px/1.5 var(--mono); margin: 4px 0 0; }
-.intro-motto { font-size: 14px; line-height: 1.5; margin: 0; max-width: 34ch; text-align: right; }
-@media (max-width: 600px) { .intro { display: block; padding: 20px 0; } .intro-motto { text-align: left; margin-top: 8px; } }
+.intro { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; }
+.intro-location { font: 12px/1.5 var(--mono); color: var(--muted-light); margin: 0; white-space: nowrap; }
+.intro-motto { font: 400 13px/1.5 var(--body); color: var(--muted-light); margin: 0; text-align: right; }
+@media (max-width: 600px) { .intro { display: block; padding: 12px 0; } .intro-motto { text-align: left; margin-top: 4px; } }
