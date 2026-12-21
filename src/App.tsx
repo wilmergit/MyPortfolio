@@ -9,7 +9,7 @@ import ProjectDetail from './components/projects/ProjectDetail';
 import { projects } from './data/projects';
 import { applyLocaleToDom, getInitialLocale, siteCopy } from './utils/i18n';
 import type { Locale } from './utils/i18n';
-import { applyThemeToDom, getInitialTheme, transitionTheme } from './utils/theme';
+import { applyThemeToDom, getInitialTheme, syncThemeColorMeta, transitionTheme } from './utils/theme';
 import type { ThemeMode } from './utils/theme';
 import './global.scss';
 
@@ -78,6 +78,20 @@ export default function App() {
   useEffect(() => {
     document.title = `${isHome ? t.titleHome : project?.name ?? t.titleNotFound} · Wilmer Zeas`;
   }, [isHome, project, t]);
+
+  useEffect(() => {
+    const scheme = !isHome && project?.scheme ? project.scheme : '';
+    if (scheme) {
+      document.documentElement.dataset.scheme = scheme;
+    } else {
+      delete document.documentElement.dataset.scheme;
+    }
+    syncThemeColorMeta(theme);
+    return () => {
+      delete document.documentElement.dataset.scheme;
+      syncThemeColorMeta(theme);
+    };
+  }, [isHome, project, theme]);
 
   return (
     <div className={`page-shell${isHome ? ' home-shell' : ''}`}>

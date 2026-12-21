@@ -121,7 +121,30 @@ export default function ProjectDetail({
         <section><h2>{t.detailScope}</h2><p>{copy.scope}</p></section>
       </div>
 
-      {/* Super-ficha Module 1: Interactive Architecture Flow Explorer */}
+      {/* Super-ficha Module 1: What you can do on the site */}
+      <section className="features-module" aria-labelledby="features-heading">
+        <div className="features-header">
+          <span className="features-meta" aria-hidden="true">{t.featuresMeta}</span>
+          <div className="features-title-row">
+            <h2 id="features-heading">{t.featuresHeading}</h2>
+            <p className="features-hint">{t.featuresHint}</p>
+          </div>
+        </div>
+        <div className="features-grid">
+          {project.features.map((feature, index) => {
+            const featureCopy = locale === 'en' ? feature.en : feature;
+            return (
+              <article className="feature-item" key={feature.id}>
+                <span className="feature-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{featureCopy.title}</h3>
+                <p>{featureCopy.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Super-ficha Module 2: Interactive Architecture Flow Explorer */}
       <section className="arch-module" aria-labelledby="arch-heading">
         <div className="arch-top">
           <div className="arch-meta" aria-hidden="true">

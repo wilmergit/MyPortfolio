@@ -46,8 +46,8 @@ export default function ProjectCard({
       </div>
       <p className="project-category">{copy.category.charAt(0) + copy.category.slice(1).toLocaleLowerCase(locale)}</p>
       <p className="project-summary">{copy.summary}</p>
-      <div className="project-image" style={mediaTransition}>
-        <svg viewBox={project.image.cardViewBox ?? `0 0 ${project.image.width} ${project.image.height}`} role="img" aria-label={copy.imageAlt}>
+      <div className={`project-image${project.scheme ? ` is-${project.scheme}` : ''}`} style={mediaTransition}>
+        <svg viewBox={`0 0 ${project.image.width} ${project.image.height}`} role="img" aria-label={copy.imageAlt}>
           <image href={project.image.src} width={project.image.width} height={project.image.height} />
         </svg>
       </div>

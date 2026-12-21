@@ -69,6 +69,9 @@ export interface SiteCopy {
   detailContribution: string;
   detailScope: string;
   detailExploreGithubPrefix: string;
+  featuresMeta: string;
+  featuresHeading: string;
+  featuresHint: string;
   archMeta: string;
   archHeading: string;
   archHint: string;
@@ -126,13 +129,16 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     detailContribution: 'Mi aportación',
     detailScope: 'El alcance',
     detailExploreGithubPrefix: 'Explora el proyecto en',
-    archMeta: 'ARCH-01 // FLUJO DE DATOS',
+    featuresMeta: 'FUNC-01 // QUÉ PUEDES HACER',
+    featuresHeading: 'Qué puedes hacer en la web',
+    featuresHint: 'Opciones y flujos reales disponibles al entrar en la aplicación.',
+    archMeta: 'ARCH-02 // FLUJO DE DATOS',
     archHeading: 'Arquitectura interactiva',
     archHint: 'Selecciona una capa para inspeccionar su papel y decisiones.',
     archTabsAria: 'Capas de arquitectura del proyecto',
     archResponsibility: 'Responsabilidad',
     archDecision: 'Decisión técnica',
-    challengesMeta: 'LOG-02 // DECISIONES',
+    challengesMeta: 'LOG-03 // DECISIONES',
     challengesHeading: 'Retos y soluciones',
     challengesTabsAria: 'Retos técnicos del proyecto',
     challengeLabel: 'Reto',
@@ -181,13 +187,16 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     detailContribution: 'My contribution',
     detailScope: 'The scope',
     detailExploreGithubPrefix: 'Explore the project on',
-    archMeta: 'ARCH-01 // DATA FLOW',
+    featuresMeta: 'FUNC-01 // FEATURES',
+    featuresHeading: 'What you can do on the site',
+    featuresHint: 'Real actions and user flows available inside the application.',
+    archMeta: 'ARCH-02 // DATA FLOW',
     archHeading: 'Interactive architecture',
     archHint: 'Select any layer to inspect its role and key decisions.',
     archTabsAria: 'Project architecture layers',
     archResponsibility: 'Responsibility',
     archDecision: 'Technical decision',
-    challengesMeta: 'LOG-02 // DECISIONS',
+    challengesMeta: 'LOG-03 // DECISIONS',
     challengesHeading: 'Challenges & solutions',
     challengesTabsAria: 'Project technical challenges',
     challengeLabel: 'Challenge',

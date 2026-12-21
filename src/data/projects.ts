@@ -1,4 +1,4 @@
-import heavenHero from '../assets/images/heaven-hero.png';
+import heavenHero from '../assets/images/heaven-hero.jpg';
 import type { Locale } from '../utils/i18n';
 
 export interface ArchitectureNode {
@@ -29,14 +29,25 @@ export interface ProjectChallenge {
   };
 }
 
+export interface ProjectFeature {
+  id: string;
+  title: string;
+  description: string;
+  en: {
+    title: string;
+    description: string;
+  };
+}
+
 export interface Project {
   slug: string;
+  scheme?: 'heaven';
   name: string;
   category: string;
   summary: string;
   role: string;
   technologies: readonly string[];
-  image: { src: string; alt: string; width: number; height: number; cardViewBox?: string };
+  image: { src: string; alt: string; width: number; height: number };
   problem: string;
   contribution: string;
   scope: string;
@@ -50,6 +61,7 @@ export interface Project {
     contribution: string;
     scope: string;
   };
+  features: readonly ProjectFeature[];
   architecture: readonly ArchitectureNode[];
   challenges: readonly ProjectChallenge[];
 }
@@ -89,110 +101,166 @@ const demoThreeArt = `data:image/svg+xml;utf8,${encodeURIComponent(
 export const projects: readonly Project[] = [
   {
     slug: 'heaven',
+    scheme: 'heaven',
     name: 'Heaven',
     category: 'WEB / VIDEOJUEGOS',
-    summary: 'Un punto de encuentro para la compraventa de videojuegos.',
+    summary: 'Marketplace para comprar, vender e intercambiar videojuegos entre jugadores.',
     role: 'Desarrollo completo',
-    technologies: ['React'],
+    technologies: ['React', 'Vite', 'Firebase', 'React Router', 'Visx'],
     image: {
       src: heavenHero,
-      alt: 'Portada de Heaven, con un cartucho morado como elemento principal.',
-      width: 1895,
-      height: 921,
-      cardViewBox: '1120 70 420 500',
+      alt: 'Portada actual de Heaven con estética Arcade Acid, titular Juega hoy. Cambia ya. y tarjeta destacada de Hades.',
+      width: 2000,
+      height: 1083,
     },
-    problem: 'Heaven nace como una web concebida para la compraventa de videojuegos: un espacio para presentar una experiencia centrada en el mundo del gaming.',
-    contribution: 'Desarrollé el proyecto completo, desde la construcción de la interfaz hasta la integración de sus distintas pantallas y funcionalidades.',
-    scope: 'Un proyecto web sin base de datos, centrado en construir la experiencia visual y la navegación de una web de videojuegos.',
+    problem: 'Heaven nace como un marketplace web para comprar, vender e intercambiar videojuegos directamente entre jugadores, con pago protegido y envío gestionado.',
+    contribution: 'Diseñé y desarrollé la aplicación completa: rediseño visual Arcade Acid en modo oscuro y claro, catálogo con filtros, comparador multi-vendedor, carrito y conexión con Firebase.',
+    scope: 'Aplicación web completa con persistencia en Firebase Realtime Database (/listings y /members), navegación con React Router, módulo interactivo con Visx y despliegue en Firebase Hosting.',
     repositoryUrl: 'https://github.com/wilmergit/Heaven',
     en: {
       category: 'WEB / VIDEO GAMES',
-      summary: 'A meeting point for buying and selling video games.',
+      summary: 'Marketplace for buying, selling, and trading video games directly between players.',
       role: 'Full development',
-      imageAlt: 'Heaven cover showcasing a purple game cartridge as the centerpiece.',
-      problem: 'Heaven started as a web platform designed for buying and selling video games: a dedicated space built around gaming culture.',
-      contribution: 'I built the entire project end to end, from crafting the interface to integrating its screens and interactive modules.',
-      scope: 'A frontend-focused web project without a database, centered on visual polish, smooth navigation, and interactive gaming features.',
+      imageAlt: 'Current Heaven cover featuring the Arcade Acid theme, Play today. Trade now. headline, and featured Hades card.',
+      problem: 'Heaven is a web marketplace for buying, selling, and trading video games directly between players, backed by protected payments and managed shipping.',
+      contribution: 'I designed and built the entire app: the Arcade Acid dark/light redesign, searchable catalog with filters, multi-seller offer comparator, cart, and Firebase integration.',
+      scope: 'Full web application backed by Firebase Realtime Database (/listings and /members), React Router views, a Visx interactive canvas, and Firebase Hosting.',
     },
+    features: [
+      {
+        id: 'catalog-filters',
+        title: 'Explorar y filtrar el catálogo',
+        description: 'Busca videojuegos y filtra por plataforma, formato, género, orden o disponibilidad de trueque.',
+        en: {
+          title: 'Browse & filter the catalog',
+          description: 'Search games and combine filters by platform, format, genre, sort order, or trade availability.',
+        },
+      },
+      {
+        id: 'seller-compare',
+        title: 'Comparar ofertas de jugadores',
+        description: 'Abre la ficha de cada juego (/game/:id) para comparar vendedores, precios y opciones de intercambio.',
+        en: {
+          title: 'Compare player offers',
+          description: 'Open any game page (/game/:id) to compare sellers, prices, and trade options side by side.',
+        },
+      },
+      {
+        id: 'publish-games',
+        title: 'Publicar tus propios juegos',
+        description: 'Sube anuncios paso a paso desde el flujo de vendedor (/seller) con guardado en tiempo real en Firebase.',
+        en: {
+          title: 'List your own games',
+          description: 'Publish game listings step by step via the seller flow (/seller), stored live in Firebase.',
+        },
+      },
+      {
+        id: 'cart-favorites',
+        title: 'Carrito, favoritos y miembros',
+        description: 'Guarda títulos en favoritos, añade ofertas al carrito y gestiona perfiles desde el área de miembros.',
+        en: {
+          title: 'Cart, favorites & members',
+          description: 'Save favorites, add listings to your cart, and manage member profiles in the membership area.',
+        },
+      },
+      {
+        id: 'arcade-controls',
+        title: 'Modo claro/oscuro, ES/EN y Visx',
+        description: 'Alterna tema Arcade Acid con transición animada, cambia de idioma al instante y usa la pizarra interactiva.',
+        en: {
+          title: 'Light/dark mode, ES/EN & Visx',
+          description: 'Switch the Arcade Acid theme with animated transitions, toggle language instantly, and sketch on the Visx board.',
+        },
+      },
+      {
+        id: 'rss-privacy',
+        title: 'Feed RSS y control de privacidad',
+        description: 'Consulta novedades en formato RSS y gestiona tus preferencias de cookies y privacidad desde la propia app.',
+        en: {
+          title: 'RSS feed & privacy controls',
+          description: 'Follow updates via RSS and manage your cookie and privacy preferences directly inside the app.',
+        },
+      },
+    ],
     architecture: [
       {
         id: 'ui',
         step: '01',
-        label: 'Interfaz React',
-        summary: 'Pantallas, hero visual y navegación modular.',
-        responsibility: 'Organiza la portada, el catálogo de videojuegos y las vistas secundarias en componentes reutilizables de React.',
-        decision: 'Separar cada sección en componentes independientes para mantener coherencia visual sin duplicar estilos.',
-        stack: ['React', 'CSS', 'Responsive'],
+        label: 'Interfaz Arcade · Acid',
+        summary: 'Catálogo, filtros, tema oscuro/claro y comparador.',
+        responsibility: 'Organiza portada, buscador con filtros (plataforma, formato, género y trueque), comparador multi-vendedor y cambio de tema oscuro/claro con transición radial.',
+        decision: 'Centralizar tokens OKLCH de la paleta Acid (berenjena CRT, Acid Lime y menta) para asegurar contraste WCAG AA en ambos modos.',
+        stack: ['React', 'Vite', 'CSS Tokens'],
         en: {
-          label: 'React Interface',
-          summary: 'Screens, hero composition, and modular navigation.',
-          responsibility: 'Structures the landing page, game catalog, and secondary views into reusable React components.',
-          decision: 'Split each section into isolated components to keep visual consistency without duplicating styles.',
+          label: 'Arcade · Acid UI',
+          summary: 'Catalog, filters, dark/light theme, and comparator.',
+          responsibility: 'Structures the landing stage, searchable catalog with filters (platform, format, genre, trade), multi-seller comparator, and animated dark/light switching.',
+          decision: 'Centralize OKLCH Acid tokens (CRT aubergine, Acid Lime, and mint) to guarantee WCAG AA contrast across both modes.',
         },
       },
       {
         id: 'interactive',
         step: '02',
-        label: 'Módulos interactivos',
-        summary: 'Pizarra con Visx y consumo de feed RSS.',
-        responsibility: 'Gestiona la interacción directa en cliente, incluyendo una pizarra de dibujo adaptada sobre Drag II de Visx y lectura de noticias RSS.',
-        decision: 'Resolver la interactividad en el navegador con estado local ligero para obtener respuesta inmediata sin latencia de servidor.',
-        stack: ['Visx Drag II', 'RSS', 'Client State'],
+        label: 'Flujos y módulos interactivos',
+        summary: 'Rutas, carrito, soporte ES/EN y pizarra Visx.',
+        responsibility: 'Gestiona la navegación entre inicio, ficha de juego (/game/:id), flujo de vendedor (/seller), miembros (/membership), carrito, favoritos y pizarra con Drag II de Visx.',
+        decision: 'Encapsular cada flujo y el lienzo interactivo de Visx en módulos aislados para mantener el renderizado fluido y sin fugas de estilos.',
+        stack: ['React Router', 'Visx Drag II', 'ES / EN'],
         en: {
-          label: 'Interactive Modules',
-          summary: 'Visx drawing board and RSS feed reader.',
-          responsibility: 'Handles client-side interactivity, including a drawing canvas adapted from Visx Drag II and an RSS news feed.',
-          decision: 'Keep interaction state lightweight in the browser so gestures and updates feel instant without server round-trips.',
+          label: 'Flows & Interactive Modules',
+          summary: 'Routing, cart, ES/EN support, and Visx canvas.',
+          responsibility: 'Handles navigation across home, game detail (/game/:id), seller flow (/seller), members (/membership), cart, favorites, and the Visx Drag II drawing board.',
+          decision: 'Isolate each user flow and the Visx canvas into scoped modules to keep rendering fast and prevent CSS bleed.',
         },
       },
       {
         id: 'delivery',
         step: '03',
-        label: 'Datos y despliegue',
-        summary: 'Arquitectura estática sin base de datos.',
-        responsibility: 'Empaqueta el contenido de la web y sus recursos gráficos para servirse como aplicación estática rápida y mantenible.',
-        decision: 'Prescindir de una base de datos en esta fase para priorizar el diseño de producto, la velocidad de carga y la simplicidad del despliegue.',
-        stack: ['Sin BD', 'Static Build', 'GitHub'],
+        label: 'Firebase y despliegue',
+        summary: 'Realtime Database para anuncios y miembros.',
+        responsibility: 'Persiste en tiempo real la publicación de anuncios (/listings) y el CRUD de miembros (/members), sirviendo la app compilada desde Firebase Hosting.',
+        decision: 'Usar Firebase Realtime Database y Hosting para iterar rápido sobre flujos reales de marketplace con sincronización inmediata.',
+        stack: ['Firebase DB', 'Hosting', 'GitHub'],
         en: {
-          label: 'Data & Delivery',
-          summary: 'Database-free static frontend architecture.',
-          responsibility: 'Bundles page data and visual assets into a fast, maintainable static web deployment.',
-          decision: 'Omit a database layer in this scope to focus on product craft, fast initial loads, and simple deployment.',
+          label: 'Firebase & Hosting',
+          summary: 'Realtime Database for listings and members.',
+          responsibility: 'Persists live game listings (/listings) and member CRUD (/members) in real time while serving the production bundle via Firebase Hosting.',
+          decision: 'Leverage Firebase Realtime Database and Hosting to ship real marketplace flows with instant data sync.',
         },
       },
     ],
     challenges: [
       {
         id: 'visual-identity',
-        title: 'Identidad gaming sin saturar',
-        challenge: 'Transmitir estética de videojuegos manteniendo lectura clara y jerarquía visual en pantallas grandes y móviles.',
-        solution: 'Uso de fondo oscuro continuo que integra el cartucho protagonista sin bordes duros y contraste alto en llamadas a la acción.',
+        title: 'Estética Arcade Acid con contraste AA',
+        challenge: 'Construir una identidad gaming llamativa (berenjena CRT, Acid Lime y menta) sin sacrificar legibilidad ni accesibilidad en modo oscuro y claro.',
+        solution: 'Paleta completa definida en OKLCH con tokens semánticos diferenciados por modo y contraste verificado en botones, focos y texto secundario.',
         en: {
-          title: 'Gaming identity without clutter',
-          challenge: 'Convey a distinct gaming atmosphere while keeping typography legible and hierarchy clear across desktop and mobile.',
-          solution: 'Paired a continuous dark stage around the hero cartridge with high-contrast calls to action and clean spacing.',
+          title: 'Arcade Acid identity with AA contrast',
+          challenge: 'Craft a bold gaming aesthetic (CRT aubergine, Acid Lime, and mint) without sacrificing readability or accessibility in dark and light modes.',
+          solution: 'Built a semantic OKLCH token palette tailored per mode with verified contrast across buttons, focus rings, and muted copy.',
         },
       },
       {
-        id: 'canvas-module',
-        title: 'Pizarra interactiva en React',
-        challenge: 'Integrar una herramienta interactiva de dibujo dentro del flujo de la web sin degradar el rendimiento de renderizado.',
-        solution: 'Adaptación del patrón Drag II de Visx encapsulado en su propio módulo para aislar los eventos de puntero del resto del árbol.',
+        id: 'marketplace-flows',
+        title: 'Flujos reales de compraventa y trueque',
+        challenge: 'Pasar de una web estática de exposición a un marketplace útil con búsqueda, filtros combinables, comparador de ofertas y publicación real.',
+        solution: 'Estructuración de datos unificada para catálogo y ofertas, integrada con Firebase Realtime Database para guardar anuncios y miembros en vivo.',
         en: {
-          title: 'Interactive canvas in React',
-          challenge: 'Embed an interactive drawing feature inside the web app without slowing down surrounding UI renders.',
-          solution: 'Adapted the Visx Drag II pattern inside an isolated module so pointer updates stay scoped away from the rest of the tree.',
+          title: 'Real marketplace & trade flows',
+          challenge: 'Evolve a static showcase into a functional marketplace with search, combinable filters, multi-seller comparisons, and live publishing.',
+          solution: 'Unified catalog and offer data structures backed by Firebase Realtime Database to persist live listings and member records.',
         },
       },
       {
-        id: 'client-scope',
-        title: 'Experiencia completa sin backend',
-        challenge: 'Ofrecer sensación de plataforma viva (catálogo, navegación y novedades) sin depender de una base de datos propia.',
-        solution: 'Estructura de datos bien tipada en cliente combinada con contenido externo vía RSS para mantener la web dinámica.',
+        id: 'theme-motion',
+        title: 'Transición de tema y módulos aislados',
+        challenge: 'Integrar animaciones fluidas al alternar modo oscuro/claro junto a componentes heredados como la pizarra de Visx sin colisiones CSS.',
+        solution: 'Transición radial con View Transitions API respetando prefers-reduced-motion y estilos acotados por módulo para evitar conflictos globales.',
         en: {
-          title: 'Complete feel without a backend',
-          challenge: 'Deliver the feel of a living platform (catalog, navigation, and updates) without maintaining a custom database.',
-          solution: 'Combined structured client-side data with external RSS content so the experience stays lively and self-contained.',
+          title: 'Theme transitions & isolated modules',
+          challenge: 'Combine smooth dark/light mode animations alongside legacy components like the Visx canvas without CSS collisions.',
+          solution: 'Implemented a radial View Transitions API reveal honoring prefers-reduced-motion and scoped component styles to eliminate global bleed.',
         },
       },
     ],
@@ -224,6 +292,35 @@ export const projects: readonly Project[] = [
       contribution: 'Designed the scalable deck container and smooth View Transitions routing.',
       scope: 'Local placeholder; replace with a real project before publishing.',
     },
+    features: [
+      {
+        id: 'demo-api-crud',
+        title: 'Operaciones REST tipadas',
+        description: 'Creación, consulta y filtrado de recursos mediante endpoints validados en Node y TypeScript.',
+        en: {
+          title: 'Typed REST operations',
+          description: 'Create, query, and filter resources through validated Node and TypeScript endpoints.',
+        },
+      },
+      {
+        id: 'demo-api-auth',
+        title: 'Control de acceso y sesiones',
+        description: 'Rutas protegidas con middleware de autenticación y respuestas de error consistentes.',
+        en: {
+          title: 'Access control & sessions',
+          description: 'Protected routes with authentication middleware and predictable error responses.',
+        },
+      },
+      {
+        id: 'demo-api-db',
+        title: 'Consultas rápidas en MongoDB',
+        description: 'Esquemas documentales e índices diseñados para mantener baja latencia al crecer los datos.',
+        en: {
+          title: 'Fast MongoDB queries',
+          description: 'Document schemas and indexes tuned to keep latency low as collections grow.',
+        },
+      },
+    ],
     architecture: [
       {
         id: 'client',
@@ -333,6 +430,35 @@ export const projects: readonly Project[] = [
       contribution: 'Accessible components and pointer, wheel, and keyboard navigation.',
       scope: 'Local placeholder; replace with a real project before publishing.',
     },
+    features: [
+      {
+        id: 'demo-ui-tokens',
+        title: 'Tokens claros y oscuros',
+        description: 'Paleta semántica centralizada para garantizar coherencia visual y contraste AA en cada vista.',
+        en: {
+          title: 'Light & dark tokens',
+          description: 'Centralized semantic palette ensuring visual consistency and AA contrast on every screen.',
+        },
+      },
+      {
+        id: 'demo-ui-a11y',
+        title: 'Componentes accesibles',
+        description: 'Controles reutilizables en Vue con navegación completa por teclado y estados ARIA.',
+        en: {
+          title: 'Accessible components',
+          description: 'Reusable Vue primitives with full keyboard support and explicit ARIA states.',
+        },
+      },
+      {
+        id: 'demo-ui-stories',
+        title: 'Catálogo vivo en Storybook',
+        description: 'Documentación interactiva para revisar variantes, tamaños y casos límite de cada pieza.',
+        en: {
+          title: 'Living Storybook catalog',
+          description: 'Interactive documentation to inspect variants, sizes, and edge cases in isolation.',
+        },
+      },
+    ],
     architecture: [
       {
         id: 'tokens',

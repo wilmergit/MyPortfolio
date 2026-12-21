@@ -8,6 +8,17 @@ const THEME_COLORS: Record<ThemeMode, string> = {
   dark: '#090b0f',
 };
 
+const HEAVEN_THEME_COLORS: Record<ThemeMode, string> = {
+  light: '#f3eef7',
+  dark: '#160c1c',
+};
+
+export function syncThemeColorMeta(theme: ThemeMode): void {
+  const isHeaven = typeof document !== 'undefined' && document.documentElement.dataset.scheme === 'heaven';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', (isHeaven ? HEAVEN_THEME_COLORS : THEME_COLORS)[theme]);
+}
+
 type DocumentWithViewTransition = Document & {
   startViewTransition?: (update: () => void) => {
     ready: Promise<void>;
@@ -34,8 +45,7 @@ export function getInitialTheme(): ThemeMode {
 
 export function applyThemeToDom(theme: ThemeMode): void {
   document.documentElement.dataset.theme = theme;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
+  syncThemeColorMeta(theme);
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
