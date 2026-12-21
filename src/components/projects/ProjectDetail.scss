@@ -1,0 +1,371 @@
+/* Super-ficha interactive modules: Architecture Flow & Technical Challenges */
+.arch-module {
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--surface-exp);
+  border: 1px solid var(--border-exp);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.arch-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arch-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dotted var(--border-on-dark);
+  font: 500 12px/1.3 var(--mono);
+  color: var(--subtle-on-dark);
+}
+
+.arch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-accent);
+  flex-shrink: 0;
+}
+
+.arch-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arch-header h2 {
+  font: 700 clamp(28px, 3vw, 36px)/1.1 var(--display);
+  margin: 0;
+  color: var(--white);
+}
+
+.arch-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-on-dark);
+}
+
+.arch-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arch-step-group {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.arch-node {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  appearance: none;
+  text-align: left;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-on-dark);
+  background: var(--surface-comm);
+  color: var(--white);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 180ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.arch-node:hover {
+  border-color: var(--subtle-on-dark);
+  transform: translateY(-2px);
+}
+
+.arch-node:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.arch-node:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.arch-node[aria-selected='true'] {
+  border-color: var(--surface-accent);
+}
+
+.arch-node-step {
+  font: 500 12px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--role-on-dark);
+}
+
+.arch-node-label {
+  font: 700 20px/1.15 var(--display);
+  color: var(--white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arch-connector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--border-on-dark);
+  flex-shrink: 0;
+  transition: color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.arch-connector svg {
+  width: 20px;
+  height: 16px;
+}
+
+.arch-connector.is-active {
+  color: var(--role-on-dark);
+  transform: translateX(2px);
+}
+
+.arch-inspector {
+  padding-top: 20px;
+  border-top: 1px solid var(--divider-on-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: detail-panel-in 260ms var(--ease-out) both;
+}
+
+.arch-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arch-inspector-head h3 {
+  font: 700 24px/1.15 var(--display);
+  margin: 0;
+  color: var(--white);
+}
+
+.arch-inspector-summary {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted-on-dark);
+}
+
+.arch-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arch-stack span {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-on-dark);
+  font: 500 12px/1.3 var(--mono);
+  color: var(--white);
+}
+
+.arch-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.arch-field-label {
+  margin: 0 0 8px;
+  font: 500 12px/1.3 var(--body);
+  color: var(--role-on-dark);
+}
+
+.arch-field-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-on-dark);
+}
+
+/* Module 2: Technical Challenges & Solutions */
+.challenges-module {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--surface-project);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.challenges-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenges-meta {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--muted-light);
+}
+
+.challenges-header h2 {
+  font: 700 clamp(28px, 3vw, 36px)/1.1 var(--display);
+  margin: 0;
+  color: var(--ink);
+}
+
+.challenges-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.challenge-tab {
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-pill);
+  color: var(--ink);
+  font: 500 13px/1.3 var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.challenge-tab:hover {
+  border-color: var(--ink);
+}
+
+.challenge-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.challenge-tab-index {
+  font: 500 12px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+}
+
+.challenge-tab[aria-selected='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-primary);
+}
+
+.challenge-tab[aria-selected='true'] .challenge-tab-index {
+  color: var(--on-primary);
+}
+
+.challenge-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  animation: detail-panel-in 260ms var(--ease-out) both;
+}
+
+.challenge-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenge-col-solution {
+  padding-left: 20px;
+  border-left: 2px solid var(--red);
+}
+
+.challenge-col-label {
+  margin: 0;
+  font: 500 12px/1.3 var(--body);
+  color: var(--muted-light);
+}
+
+.challenge-col-solution .challenge-col-label {
+  color: var(--red);
+}
+
+.challenge-col-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@keyframes detail-panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+  .arch-pipeline {
+    grid-template-columns: 1fr;
+  }
+  .arch-step-group {
+    flex-direction: column;
+  }
+  .arch-connector {
+    transform: rotate(90deg);
+    padding: 4px 0;
+  }
+  .arch-connector.is-active {
+    transform: rotate(90deg) translateX(2px);
+  }
+  .arch-inspector-grid,
+  .challenge-panel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .challenge-col-solution {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: 0;
+    border-top: 2px solid var(--red);
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-module,
+  .challenges-module {
+    padding: 20px;
+  }
+  .challenge-tab {
+    white-space: normal;
+    text-align: left;
+  }
+}

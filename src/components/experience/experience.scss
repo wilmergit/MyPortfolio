@@ -2,9 +2,9 @@
   position: relative;
   grid-column: span 4;
   grid-row: span 2;
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--surface-exp);
+  border-color: var(--border-exp);
+  color: var(--white);
   display: flex;
   flex-direction: column;
   align-self: stretch;
@@ -64,7 +64,7 @@
   width: 3px;
   height: 40px;
   border-radius: 4px;
-  background: var(--red);
+  background: var(--surface-accent);
   transform: translateY(var(--rail-y));
   transition: transform 720ms var(--ease-rail);
   pointer-events: none;
@@ -94,7 +94,7 @@
   border-radius: 4px;
   transition: color 220ms var(--ease-out);
 }
-.timeline-step:hover { color: var(--paper); }
+.timeline-step:hover { color: var(--white); }
 .timeline-step:disabled { opacity: 0.45; cursor: not-allowed; }
 .timeline-step:focus-visible { outline: 2px solid var(--role-on-dark); outline-offset: 2px; }
 .timeline-step[aria-selected='true'] { color: var(--white); }

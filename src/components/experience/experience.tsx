@@ -1,15 +1,19 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { experiences } from '../../data/experiences';
+import { experiences, getExperienceCopy } from '../../data/experiences';
+import { siteCopy } from '../../utils/i18n';
+import type { Locale } from '../../utils/i18n';
 import './experience.scss';
 
-export default function Experience() {
+export default function Experience({ locale = 'es' }: { locale?: Locale }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<'up' | 'down'>('up');
   const railRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const t = siteCopy[locale];
 
   const active = experiences[activeIndex];
+  const activeCopy = getExperienceCopy(active, locale);
 
   const selectIndex = useCallback((nextIndex: number) => {
     setDirection(nextIndex >= activeIndex ? 'up' : 'down');
@@ -49,7 +53,7 @@ export default function Experience() {
   };
 
   return (
-    <section className="experience-card tile" aria-label="Experiencia profesional">
+    <section className="experience-card tile" aria-label={t.expSectionAria}>
       <span className="corner-bracket corner-tl" aria-hidden="true" />
       <span className="corner-bracket corner-tr" aria-hidden="true" />
       <span className="corner-bracket corner-bl" aria-hidden="true" />
@@ -60,7 +64,7 @@ export default function Experience() {
           className="timeline-rail"
           ref={railRef}
           role="tablist"
-          aria-label="Trayectoria profesional"
+          aria-label={t.expRailAria}
         >
           <span className="timeline-indicator" aria-hidden="true" />
           {experiences.map((item, index) => {
@@ -90,17 +94,17 @@ export default function Experience() {
         </div>
 
         <div
-          key={active.id}
+          key={`${active.id}-${locale}`}
           role="tabpanel"
           id={`exp-panel-${active.id}`}
           aria-labelledby={`exp-tab-${active.id}`}
           className={`timeline-dossier enter-${direction}`}
         >
-          <p className="experience-period" title={active.period}>{active.shortPeriod}</p>
+          <p className="experience-period" title={activeCopy.period}>{activeCopy.shortPeriod}</p>
           <h2 className="experience-title" translate="no">{active.company}</h2>
-          <p className="experience-role">{active.role}</p>
-          <p className="experience-description">{active.description}</p>
-          <div className="tech-tags" aria-label="Tecnologías">
+          <p className="experience-role">{activeCopy.role}</p>
+          <p className="experience-description">{activeCopy.description}</p>
+          <div className="tech-tags" aria-label={t.expTechAria}>
             {active.technologies.map((technology) => (
               <span key={technology} translate="no">{technology}</span>
             ))}

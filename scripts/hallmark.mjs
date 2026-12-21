@@ -39,7 +39,7 @@ if (mode !== 'capture') {
   // sloplint does not parse SCSS. Audit the rendered original page against its
   // compiled styles, so focus, tokens and responsive rules are actually visible.
   await mkdir(auditDir, { recursive: true });
-  const styles = ['src/global.scss', 'src/components/header/header.scss', 'src/components/intro/intro.scss', 'src/components/body/body.scss', 'src/components/experience/experience.scss'];
+  const styles = ['src/global.scss', 'src/components/header/header.scss', 'src/components/intro/intro.scss', 'src/components/body/body.scss', 'src/components/experience/experience.scss', 'src/components/projects/ProjectDetail.scss'];
   const compiled = compileString(styles.map((path) => `@use "${path}";`).join('\n'), { loadPaths: [process.cwd()], style: 'expanded' });
   await writeFile(auditCss, compiled.css);
   const instance = await puppeteer.launch({ headless: true, executablePath: browser });

@@ -8,9 +8,9 @@
 [![Accesibilidad](https://img.shields.io/badge/Accesibilidad-WCAG_AA-0E1014?style=flat-square)](#accesibilidad-y-calidad-visual)
 
 Portfolio personal de **Wilmer Zeas Rodriguez** (*Desarrollador Web Full Stack · Gran Canaria, España*).  
-Concebido bajo una premisa clara —*«Del primer boceto a la última línea de código»*—, combina dirección visual editorial con ingeniería frontend limpia, tipado estricto, animaciones aceleradas por GPU y cero dependencias innecesarias en tiempo de ejecución.
+Concebido bajo una premisa clara —*«Del primer boceto a la última línea de código»*—, combina dirección visual limpia inspirada en diseño industrial contemporáneo con ingeniería frontend tipada, modo claro/oscuro OLED animado, soporte bilingüe instantáneo (`ES / EN`) y cero dependencias innecesarias en tiempo de ejecución.
 
-🔗 **Producción:** [https://wilmergit.github.io/MyPortfolio/](https://wilmergit.github.io/MyPortfolio/)
+🔗 **Web en vivo:** [https://wilmergit.github.io/MyPortfolio/](https://wilmergit.github.io/MyPortfolio/)
 
 ---
 
@@ -20,18 +20,18 @@ En lugar de recurrir a una plantilla lineal interminable, la portada organiza pr
 
 ### Paleta de tokens (`src/global.scss`)
 
-| Token | Valor | Función en la interfaz |
-| :--- | :--- | :--- |
-| `--paper` | `#F3F4F7` | Superficie base técnica en blanco frío limpio |
-| `--surface-project` / `--surface-about` | `#FFFFFF` | Módulos principales en blanco puro estilo widget (`--surface-project-mid` y `--surface-project-back` en lomos apilados) |
-| `--ink` | `#0E1014` | Tipografía principal, controles cápsula y bloque OLED de trayectoria |
-| `--surface-comm` | `#13151A` | Módulo oscuro de contacto con tramado técnico y titular LED *NDot* (`CONECTEMOS?`) |
-| `--red` / `--red-hover` | `#D71921` / `#B31219` | Rojo señal (barra del wordmark `W/Z`, titular principal, LEDs de estado y CTAs con contraste WCAG AA) |
-| `--image-backdrop` | `#000000` | Escenario de integración continua para capturas de proyecto |
+| Token | Modo Claro | Modo Oscuro OLED | Función en la interfaz |
+| :--- | :--- | :--- | :--- |
+| `--paper` | `#F3F4F7` | `#090B0F` | Superficie base limpia del lienzo principal |
+| `--surface-project` / `--surface-about` | `#FCFCFD` | `#12151D` | Módulos principales estilo widget (`--surface-project-mid` y `--surface-project-back` en lomos apilados) |
+| `--ink` | `#0E1014` | `#F3F5F9` | Tipografía principal y controles cápsula activos |
+| `--surface-exp` / `--surface-comm` | `#0E1014` / `#171A21` | `#0F1219` / `#161A23` | Módulos oscuros de trayectoria y contacto (`CONECTEMOS?` / `CONNECT?`) |
+| `--red` / `--surface-accent` | `#D71921` | `#FF5C62` / `#D71921` | Rojo señal (barra del wordmark `W/Z`, titular principal, LEDs de estado y CTAs con contraste WCAG AA) |
+| `--image-backdrop` | `#000000` | `#000000` | Escenario de integración continua para capturas de proyecto |
 
 ### Tipografía e identidad
 
-- **Marca (`W/Z`):** Wordmark e icono `favicon.svg` vectoriales dibujados a medida en negro `#0E1014` cortados por un trazo diagonal en `#D71921`, acompañados por un titular puntual en matriz vectorial de puntos (`CONECTEMOS?`) en el módulo de contacto.
+- **Marca (`W/Z`):** Wordmark e icono `favicon.svg` vectoriales dibujados a medida con barra diagonal roja, acompañados de un titular vectorial de matriz de puntos (`CONECTEMOS?` en español / `CONNECT?` en inglés) en el módulo de contacto.
 - **Titulares (`--display`):** `Archivo Narrow` (`600` / `700`) con ajuste óptico de *tracking* y `text-wrap: balance`.
 - **Lectura e interfaz (`--body`):** `Inter` con `text-wrap: pretty` para evitar líneas viudas.
 - **Metadatos técnicos (`--mono`):** `IBM Plex Mono` con numeración tabular (`tabular-nums`) para fechas, contadores e índices.
@@ -40,11 +40,12 @@ En lugar de recurrir a una plantilla lineal interminable, la portada organiza pr
 
 ## Ingeniería de interfaz y arquitectura
 
-- **Pila interactiva de proyectos (`ProjectDeck.tsx`):** Contenedor escalable en baraja que permite recorrer múltiples proyectos sin botones de flecha mediante **scroll direccional arriba/abajo** (con acumulador de inercia calibrado para ratón y *trackpads* de precisión), **gestos táctiles verticales**, **teclado (`↑` / `↓`)** o **clic directo en los lomos apilados**.
-- **Línea temporal escalable de experiencia (`experience.tsx`):** Un único módulo de altura constante implementado con semántica accesible **WAI-ARIA (`tablist` / `tab` / `tabpanel`)**, soporte completo de teclado (`↑`/`↓`/`←`/`→`, `Home`, `End`), miras técnicas en las esquinas e indicador activo sincronizado con `ResizeObserver` y animado únicamente mediante `transform` en GPU (`720 ms`).
-- **Continuidad espacial con *View Transitions API* (`App.tsx`):** Navegación fluida entre la tarjeta activa del mosaico y su ficha de detalle (`#/` ↔ `#/proyectos/<slug>`), sincronizando el estado de React mediante `flushSync` y degradando de forma limpia cuando el navegador no soporta la API o el sistema solicita reducción de movimiento.
-- **Fuente única de verdad tipada (`src/data/`):** Tanto los proyectos ([`projects.ts`](src/data/projects.ts)) como la experiencia ([`experiences.ts`](src/data/experiences.ts)) parten de contratos TypeScript inmutables (`readonly`) que alimentan tarjetas, pilas y vistas de detalle sin duplicar contenido.
-- **Separación de rutas y *Code Splitting*:** Navegación ligera en cliente (`#/`, `#/proyectos/<slug>`) con aislamiento del *bundle* secundario mediante `React.lazy` y `Suspense` para mantener la carga inicial al mínimo.
+- **Modo Claro ↔ Modo Oscuro OLED animado (`theme.ts`):** Transición en onda circular (`clip-path: circle(...)` sobre *View Transitions API*) expandiéndose desde el botón pulsado, con persistencia en `localStorage`, detección inicial sin parpadeo y actualización dinámica de `<meta name="theme-color">`.
+- **Soporte bilingüe instantáneo `ES / EN` (`i18n.ts`):** Selector en cabecera sin recarga que traduce la interfaz completa, proyectos, experiencia, metadatos `<title>` / `<html lang>` y el titular LED vectorial del módulo de contacto.
+- **Pila interactiva de proyectos (`ProjectDeck.tsx`):** Baraja escalable sin botones de flecha navegable mediante **scroll direccional arriba/abajo**, **gestos táctiles verticales**, **teclado (`↑` / `↓`)** o **clic directo en los lomos apilados**.
+- **Super-ficha de proyecto (`ProjectDetail.tsx`):** Vista detallada con continuidad espacial (*View Transitions API*) que incluye un **diagrama interactivo de arquitectura (`ARCH-01`)** con inspector por capa y un panel de **retos y soluciones (`LOG-02`)** navegable por teclado.
+- **Línea temporal escalable de experiencia (`experience.tsx`):** Módulo único con semántica **WAI-ARIA (`tablist` / `tab` / `tabpanel`)**, miras técnicas en las esquinas e indicador rojo sincronizado con `ResizeObserver` y animado exclusivamente con `transform` en GPU (`720 ms`).
+- **Microinteracciones táctiles (`magnetic.ts`, `SocialLink.tsx`):** Atracción magnética suave en botones principales (desactivada en pantallas táctiles y con `prefers-reduced-motion`) y enlaces sociales con barrido direccional de subrayado y relevo diagonal de flecha `↗`.
 - **Adaptabilidad avanzada en escritorio:** Incluye una variante específica de **3 columnas** para pantallas anchas de poca altura (`min-width: 1200px` y `max-height: 720px`), conservando todo el contenido legible sin recortes.
 
 ---
@@ -55,24 +56,27 @@ En lugar de recurrir a una plantilla lineal interminable, la portada organiza pr
 MyPortfolio/
 ├── public/
 │   ├── CV_Wilmer_Zeas_Rodriguez.pdf   # Currículum descargable desde la portada
-│   ├── favicon.svg                    # Isotipo vectorial W/Z
-│   └── fonts/custom/                  # Fuentes autoalojadas (OFL) para la ruta #/custom
+│   └── favicon.svg                    # Isotipo vectorial W/Z
 ├── scripts/
 │   └── hallmark.mjs                   # Compilador Sass + capturas y auditoría visual con Puppeteer
 ├── src/
 │   ├── assets/images/                 # Recursos gráficos procesados por Vite
 │   ├── components/
-│   │   ├── header/                    # Cabecera con wordmark SVG W/Z y estado activo de navegación
+│   │   ├── common/                    # SocialLink con relevo de flecha y barrido direccional
+│   │   ├── header/                    # Cabecera con wordmark W/Z, navegación, ES/EN y tema
 │   │   ├── intro/                     # Identidad, rol, ubicación y lema
-│   │   ├── projects/                  # ProjectDeck (pila interactiva), ProjectCard y ProjectDetail
+│   │   ├── projects/                  # ProjectDeck, ProjectCard y Super-ficha ProjectDetail
 │   │   ├── experience/                # Línea temporal accesible con indicador en GPU
-│   │   ├── body/                      # Composición CSS Grid de 12 columnas, Sobre mí y Contacto + CV
-│   │   └── custom/                    # Propuesta alternativa de recorrido vertical (#/custom, lazy)
+│   │   └── body/                      # Composición CSS Grid de 12 columnas, Sobre mí y Contacto + CV
 │   ├── data/
-│   │   ├── projects.ts                # Contrato Project y colección tipada de proyectos
-│   │   └── experiences.ts             # Contrato ExperienceItem y trayectoria profesional
+│   │   ├── projects.ts                # Contrato Project, traducciones, arquitectura y retos
+│   │   └── experiences.ts             # Contrato ExperienceItem y trayectoria bilingüe
+│   ├── utils/
+│   │   ├── i18n.ts                    # Diccionario ES/EN y persistencia de idioma
+│   │   ├── magnetic.ts                # Utilidad GPU para efecto magnético en punteros finos
+│   │   └── theme.ts                   # Gestión de tema claro/oscuro y onda circular
 │   ├── App.tsx                        # Enrutador hash, View Transitions, gestión de foco y título
-│   ├── global.scss                    # Tokens de diseño, estilos base, ficha de proyecto y a11y
+│   ├── global.scss                    # Tokens de diseño claro/oscuro, estilos base y a11y
 │   └── main.tsx                       # Punto de entrada de React 19
 ├── decisiones-portfolio.md            # Registro de decisiones de diseño y arquitectura
 └── vite.config.ts                     # Configuración de Vite y React
@@ -84,22 +88,11 @@ MyPortfolio/
 
 El proyecto cuida de forma explícita la experiencia con teclado, lectores de pantalla y distintos dispositivos:
 
-- Contraste verificado bajo criterios **WCAG AA / AAA** en superficies claras, oscuras y de acento.
+- Contraste verificado bajo criterios **WCAG AA / AAA** tanto en modo claro como en modo oscuro OLED.
 - Enlace **Saltar al contenido** y traslado automático del foco a `<main>` al cambiar de vista.
-- Anillos de foco visibles (`:focus-visible`) adaptados a cada fondo.
-- Soporte integral de `@media (prefers-reduced-motion: reduce)` en CSS, *View Transitions* e interacciones por *scroll*.
+- Anillos de foco visibles (`:focus-visible`) adaptados a cada superficie.
+- Soporte integral de `@media (prefers-reduced-motion: reduce)` en CSS, *View Transitions*, tema animado e interacciones.
 - Protección de nombres propios y tecnologías con `translate="no"` frente a traducciones automáticas del navegador.
-
----
-
-## Ejecución en local
-
-Si deseas explorar el código en tu máquina (requiere **Node.js 20.19+** o **22.12+**):
-
-```bash
-npm ci
-npm run dev
-```
 
 ---
 

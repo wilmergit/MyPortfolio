@@ -1,62 +1,70 @@
+import SocialLink from '../common/SocialLink';
 import Experience from '../experience/experience';
 import ProjectDeck from '../projects/ProjectDeck';
 import { projects } from '../../data/projects';
+import { siteCopy } from '../../utils/i18n';
+import type { Locale } from '../../utils/i18n';
+import { magneticProps } from '../../utils/magnetic';
 import './body.scss';
 
 const cvUrl = `${import.meta.env.BASE_URL}CV_Wilmer_Zeas_Rodriguez.pdf`;
 
-/* 5x7 vector dot-matrix glyph map for Option B 'CONECTEMOS?' LED heading */
-const NDOT_CONECTEMOS: readonly (readonly string[])[] = [
-  ['01111', '10000', '10000', '10000', '10000', '10000', '01111'], // C
-  ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], // O
-  ['10001', '11001', '10101', '10011', '10001', '10001', '10001'], // N
-  ['11111', '10000', '10000', '11110', '10000', '10000', '11111'], // E
-  ['01111', '10000', '10000', '10000', '10000', '10000', '01111'], // C
-  ['11111', '00100', '00100', '00100', '00100', '00100', '00100'], // T
-  ['11111', '10000', '10000', '11110', '10000', '10000', '11111'], // E
-  ['10001', '11011', '10101', '10101', '10001', '10001', '10001'], // M
-  ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], // O
-  ['01111', '10000', '10000', '01110', '00001', '00001', '11110'], // S
-  ['01110', '10001', '00001', '00110', '00100', '00000', '00100'], // ?
-];
+/* 5x7 vector dot-matrix glyph map for Option B LED heading (ES: CONECTEMOS?, EN: CONNECT?) */
+const NDOT_GLYPHS: Record<string, readonly string[]> = {
+  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
+  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  '?': ['01110', '10001', '00001', '00110', '00100', '00000', '00100'],
+};
 
-const NDOT_DOTS: { cx: number; cy: number }[] = [];
-{
+const NDOT_R = 1.18;
+
+function buildNdotVector(word: string) {
   const cell = 3;
+  const segments: string[] = [];
   let cursorX = 0;
-  for (const glyph of NDOT_CONECTEMOS) {
+  for (const char of word) {
+    const glyph = NDOT_GLYPHS[char];
+    if (!glyph) continue;
     const cols = glyph[0].length;
     for (let row = 0; row < glyph.length; row++) {
       for (let col = 0; col < cols; col++) {
         if (glyph[row][col] === '1') {
-          NDOT_DOTS.push({ cx: (cursorX + col) * cell + cell / 2, cy: row * cell + cell / 2 });
+          const cx = (cursorX + col) * cell + cell / 2;
+          const cy = row * cell + cell / 2;
+          segments.push(
+            `M${(cx - NDOT_R).toFixed(2)},${cy.toFixed(2)}a${NDOT_R},${NDOT_R} 0 1,0 ${(NDOT_R * 2).toFixed(2)},0a${NDOT_R},${NDOT_R} 0 1,0 -${(NDOT_R * 2).toFixed(2)},0`,
+          );
         }
       }
     }
     cursorX += cols + 1;
   }
+  return {
+    path: segments.join(''),
+    width: (word.length * 6 - 1) * cell,
+    height: 7 * cell,
+  };
 }
-const NDOT_VIEWBOX_W = (NDOT_CONECTEMOS.length * 6 - 1) * 3;
-const NDOT_VIEWBOX_H = 7 * 3;
 
-function ConectemosNdot() {
+const NDOT_WORD: Record<Locale, ReturnType<typeof buildNdotVector>> = {
+  es: buildNdotVector('CONECTEMOS?'),
+  en: buildNdotVector('CONNECT?'),
+};
+
+function ConectemosNdot({ locale }: { locale: Locale }) {
+  const vector = NDOT_WORD[locale];
   return (
     <svg
       className="conectemos-ndot"
-      viewBox={`0 0 ${NDOT_VIEWBOX_W} ${NDOT_VIEWBOX_H}`}
+      viewBox={`0 0 ${vector.width} ${vector.height}`}
       aria-hidden="true"
     >
-      {NDOT_DOTS.map((dot, index) => (
-        <circle key={index} cx={dot.cx} cy={dot.cy} r="1.18" fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
-
-function InlineArrow() {
-  return (
-    <svg className="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+      <path d={vector.path} fill="currentColor" />
     </svg>
   );
 }
@@ -69,38 +77,49 @@ function DownloadIcon() {
   );
 }
 
-export default function Body() {
+export default function Body({ locale = 'es' }: { locale?: Locale }) {
+  const t = siteCopy[locale];
+
   return (
-    <section className="mosaic" aria-label="Proyectos, experiencia y presentación">
-      <ProjectDeck projects={projects} />
-      <Experience />
+    <section className="mosaic" aria-label={t.mosaicAria}>
+      <ProjectDeck projects={projects} locale={locale} />
+      <Experience locale={locale} />
       <section className="about-card tile">
-        <h2>Sobre mí.</h2>
-        <p>Soy Wilmer, desarrollador web de Gran Canaria. Me interesa conectar el diseño de una interfaz con lo que ocurre detrás.</p>
-        <a className="text-link has-arrow" href="https://github.com/wilmergit"><span>Mi código en <span translate="no">GitHub</span></span><InlineArrow /></a>
+        <h2>{t.aboutHeading}</h2>
+        <p>{t.aboutBody}</p>
+        <SocialLink className="text-link" href="https://github.com/wilmergit">
+          {t.aboutGithubPrefix} <span translate="no">GitHub</span>
+        </SocialLink>
       </section>
       <section className="contact-card tile" aria-labelledby="contact-heading">
         <div className="contact-top">
           <div className="contact-meta" aria-hidden="true">
             <span className="contact-status">
               <span className="contact-led" />
-              <span>MOD-04 // CONTACTO</span>
+              <span>{t.contactMeta}</span>
             </span>
             <span className="contact-torx" />
           </div>
-          <h2 id="contact-heading" className="contact-ndot-heading" aria-label="¿Conectemos?">
-            <ConectemosNdot />
+          <h2 id="contact-heading" className="contact-ndot-heading" aria-label={t.contactHeadingAria}>
+            <ConectemosNdot locale={locale} />
           </h2>
         </div>
         <div className="contact-actions">
-          <a className="cv-button" href={cvUrl} download="CV_Wilmer_Zeas_Rodriguez.pdf">
-            <span>DESCARGAR <span translate="no">CV</span></span>
+          <a
+            className="cv-button magnetic"
+            href={cvUrl}
+            download="CV_Wilmer_Zeas_Rodriguez.pdf"
+            {...magneticProps<HTMLAnchorElement>(0.24, 5)}
+          >
+            <span>{t.downloadCv} <span translate="no">CV</span></span>
             <DownloadIcon />
           </a>
-          <a className="text-link has-arrow contact-linkedin" href="https://www.linkedin.com/in/wilmer-zeas-rodriguez-084434252/">
+          <SocialLink
+            className="text-link contact-linkedin"
+            href="https://www.linkedin.com/in/wilmer-zeas-rodriguez-084434252/"
+          >
             <span translate="no">LINKEDIN</span>
-            <InlineArrow />
-          </a>
+          </SocialLink>
         </div>
       </section>
     </section>

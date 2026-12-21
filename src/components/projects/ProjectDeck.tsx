@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, TouchEvent } from 'react';
+import { getProjectCopy } from '../../data/projects';
 import type { Project } from '../../data/projects';
+import { siteCopy } from '../../utils/i18n';
+import type { Locale } from '../../utils/i18n';
 import ProjectCard from './ProjectCard';
 
-export default function ProjectDeck({ projects }: { projects: readonly Project[] }) {
+export default function ProjectDeck({
+  projects,
+  locale = 'es',
+}: {
+  projects: readonly Project[];
+  locale?: Locale;
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingDir, setLeavingDir] = useState<'up' | 'down' | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
@@ -12,6 +21,7 @@ export default function ProjectDeck({ projects }: { projects: readonly Project[]
   const lastWheelTsRef = useRef(0);
   const touchStartYRef = useRef<number | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
+  const t = siteCopy[locale];
 
   const total = projects.length;
 
@@ -60,7 +70,7 @@ export default function ProjectDeck({ projects }: { projects: readonly Project[]
   }, [activeIndex, goTo, total]);
 
   if (total === 0) return null;
-  if (total === 1) return <ProjectCard project={projects[0]} />;
+  if (total === 1) return <ProjectCard project={projects[0]} locale={locale} />;
 
   const visibleDepth = Math.min(total, 3);
   const stackOrder: { project: Project; index: number; offset: number }[] = [];
@@ -99,8 +109,8 @@ export default function ProjectDeck({ projects }: { projects: readonly Project[]
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      aria-roledescription="Pila de proyectos"
-      aria-label="Proyectos destacados"
+      aria-roledescription={t.projectDeckRole}
+      aria-label={t.projectDeckAria}
     >
       <div className={`project-deck-stage${visibleDepth === 2 ? ' depth-1' : ''}`}>
         {stackOrder.map(({ project, index, offset }) => {
@@ -110,18 +120,19 @@ export default function ProjectDeck({ projects }: { projects: readonly Project[]
                 key={project.slug}
                 className={`project-deck-front${leavingDir ? ` is-leaving-${leavingDir}` : ''}`}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} locale={locale} />
               </div>
             );
           }
-          const categoryLabel = project.category.charAt(0) + project.category.slice(1).toLocaleLowerCase('es');
+          const copy = getProjectCopy(project, locale);
+          const categoryLabel = copy.category.charAt(0) + copy.category.slice(1).toLocaleLowerCase(locale);
           return (
             <button
               key={project.slug}
               type="button"
               className={`project-deck-spine spine-depth-${offset}`}
               onClick={() => goTo(index, 'down')}
-              aria-label={`Cambiar al proyecto ${project.name}`}
+              aria-label={t.switchProjectAria(project.name)}
             >
               <span className="spine-title">
                 <span className="spine-index">{String(index + 1).padStart(2, '0')}</span>

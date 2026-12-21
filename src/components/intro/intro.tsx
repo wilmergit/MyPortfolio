@@ -1,14 +1,17 @@
+import { siteCopy } from '../../utils/i18n';
+import type { Locale } from '../../utils/i18n';
 import './intro.scss';
 
-export default function Intro() {
+export default function Intro({ locale = 'es' }: { locale?: Locale }) {
+  const t = siteCopy[locale];
+
   return (
     <section className="intro" aria-labelledby="intro-title">
       <div className="intro-identity">
-        <h1 id="intro-title" translate="no">Wilmer Zeas</h1>
-        <p className="intro-role">Desarrollador Web Full Stack</p>
-        <p className="intro-location">Gran Canaria, España</p>
+        <h1 id="intro-title">{t.introRole}</h1>
+        <p className="intro-location">{t.introLocation}</p>
       </div>
-      <p className="intro-motto">Del primer boceto a la última línea de código.</p>
+      <p className="intro-motto">{t.introMotto}</p>
     </section>
   );
 }

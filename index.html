@@ -18,8 +18,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="./fonts/custom/fonts.css" rel="stylesheet" />
     <title>Wilmer Zeas · Desarrollador Web Full Stack</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('wz-theme');
+          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#090b0f' : '#f3f4f7');
+          const lang = localStorage.getItem('wz-lang');
+          if (lang === 'en' || lang === 'es') document.documentElement.lang = lang;
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
